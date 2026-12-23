@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1750" viewBox="0 0 2600 1750" role="img" aria-labelledby="erd-title erd-description">
+  <title id="erd-title">Walmart Pet Department Database ERD</title>
+  <desc id="erd-description">Crow's-foot relational ERD for products, product subtypes, animals, manufacturers, customers, transactions, locations, and shipments.</desc>
+  <defs>
+    <marker id="card-one" markerWidth="22" markerHeight="24" refX="21" refY="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M10 3 V21 M16 3 V21" fill="none" stroke="#536A78" stroke-width="2"/>
+    </marker>
+    <marker id="card-zero-one" markerWidth="34" markerHeight="24" refX="33" refY="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <circle cx="9" cy="12" r="7" fill="#FFFFFF" stroke="#536A78" stroke-width="2"/>
+      <path d="M25 3 V21" fill="none" stroke="#536A78" stroke-width="2"/>
+    </marker>
+    <marker id="card-zero-many" markerWidth="42" markerHeight="24" refX="41" refY="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <circle cx="9" cy="12" r="7" fill="#FFFFFF" stroke="#536A78" stroke-width="2"/>
+      <path d="M18 12 L38 3 M18 12 L38 12 M18 12 L38 21" fill="none" stroke="#536A78" stroke-width="2"/>
+    </marker>
+    <marker id="card-one-many" markerWidth="42" markerHeight="24" refX="41" refY="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M9 3 V21 M18 12 L38 3 M18 12 L38 12 M18 12 L38 21" fill="none" stroke="#536A78" stroke-width="2"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #243746; }
+      .title { font-size: 40px; font-weight: 700; fill: #203746; }
+      .subtitle { font-size: 21px; fill: #52697A; }
+      .panel { stroke-width: 2; }
+      .panel-title { font-size: 22px; font-weight: 700; letter-spacing: 0.6px; }
+      .entity { fill: #FFFFFF; stroke-width: 2; }
+      .entity-header { stroke-width: 0; }
+      .entity-title { font-size: 22px; font-weight: 700; }
+      .key { font-size: 15px; font-weight: 700; }
+      .attribute { font-size: 17px; }
+      .datatype { font-size: 15px; fill: #607383; }
+      .rowline { stroke: #E3E9ED; stroke-width: 1.2; }
+      .relation { fill: none; stroke: #536A78; stroke-width: 2.2; marker-start: url(#card-one); marker-end: url(#card-zero-many); }
+      .relation-optional { marker-end: url(#card-zero-one); }
+      .relation-required-many { marker-end: url(#card-one-many); }
+      .relation-purple { stroke: #705588; }
+      .relation-amber { stroke: #8A6A32; }
+      .relation-green { stroke: #4E7C65; }
+      .rel-label { font-size: 15px; font-weight: 600; fill: #405665; paint-order: stroke; stroke: #FFFFFF; stroke-width: 6px; stroke-linejoin: round; }
+      .note-box { fill: #FFF8DF; stroke: #C9A83C; stroke-width: 1.5; }
+      .note-text { font-size: 16px; fill: #3B3218; }
+      .legend-box { fill: #F4F7F9; stroke: #C7D3DE; stroke-width: 1.4; }
+      .legend-text { font-size: 15px; fill: #354B5A; }
+    </style>
+  </defs>
+
+  <rect width="2600" height="1750" fill="#FFFFFF"/>
+  <text class="title" x="1300" y="60" text-anchor="middle">Walmart Pet Department Database ERD</text>
+  <text class="subtitle" x="1300" y="98" text-anchor="middle">Normalized product catalogue, customer transactions, and shipment model</text>
+
+  <rect class="panel" x="40" y="125" width="1515" height="1160" rx="14" fill="#F4F8FC" stroke="#CAD8E3"/>
+  <rect class="panel" x="1685" y="125" width="900" height="620" rx="14" fill="#F8F5FB" stroke="#D8CEE3"/>
+  <rect class="panel" x="1655" y="845" width="930" height="745" rx="14" fill="#FCF8F1" stroke="#E2D4B8"/>
+  <text class="panel-title" x="65" y="163" fill="#315A7D">PRODUCT CATALOGUE, CATEGORIES &amp; ANIMALS</text>
+  <text class="panel-title" x="1710" y="163" fill="#705588">CUSTOMERS &amp; TRANSACTIONS</text>
+  <text class="panel-title" x="1680" y="883" fill="#8A6A32">WALMART LOCATIONS &amp; SHIPMENTS</text>
+
+  <path class="relation" d="M430 325 H550"/>
+  <path class="relation relation-optional" d="M970 303 H1120"/>
+  <path class="relation relation-optional" d="M970 390 H1025 V515 H1120"/>
+  <path class="relation relation-optional" d="M900 450 V813 H1120"/>
+  <path class="relation relation-required-many" d="M760 450 V940"/>
+  <path class="relation relation-green" d="M750 1150 V1072"/>
+  <path class="relation relation-purple" d="M2090 276 H2180"/>
+  <path class="relation relation-required-many relation-purple" d="M2375 361 V500"/>
+  <path class="relation relation-purple" d="M550 265 H480 V115 H1560 V584 H2180"/>
+  <path class="relation relation-amber" d="M2030 1060 H2190"/>
+  <path class="relation relation-amber" d="M2030 1115 H2190"/>
+  <path class="relation relation-required-many relation-amber" d="M2385 1171 V1320"/>
+  <path class="relation relation-amber" d="M550 430 H480 V1300 H1630 V1406 H2190"/>
+
+  <text class="rel-label" x="490" y="308" text-anchor="middle">manufactures</text>
+  <text class="rel-label" x="1045" y="286" text-anchor="middle">subtype</text>
+  <text class="rel-label" x="1070" y="500" text-anchor="middle">subtype</text>
+  <text class="rel-label" x="1085" y="798" text-anchor="middle">subtype</text>
+  <text class="rel-label" x="778" y="710">animal links</text>
+  <text class="rel-label" x="2135" y="259" text-anchor="middle">places</text>
+  <text class="rel-label" x="2390" y="439">contains</text>
+  <text class="rel-label" x="1888" y="568" text-anchor="middle">purchased as</text>
+  <text class="rel-label" x="2110" y="1048" text-anchor="middle">origin</text>
+  <text class="rel-label" x="2110" y="1103" text-anchor="middle">destination</text>
+  <text class="rel-label" x="2430" y="1285">contains</text>
+  <text class="rel-label" x="1890" y="1391" text-anchor="middle">shipped as</text>
+
+  <g id="manufacturer">
+    <rect class="entity" x="70" y="260" width="360" height="132" stroke="#4E7C65"/>
+    <rect class="entity-header" x="71" y="261" width="358" height="54" fill="#E3F1EA"/>
+    <text class="entity-title" x="250" y="296" text-anchor="middle">Manufacturer</text>
+    <line class="rowline" x1="70" y1="314" x2="430" y2="314"/>
+    <line class="rowline" x1="70" y1="353" x2="430" y2="353"/>
+    <text class="key" x="84" y="340">PK</text><text class="attribute" x="150" y="340">ManufacturerID</text><text class="datatype" x="414" y="340" text-anchor="end">BIGINT</text>
+    <text class="attribute" x="150" y="379">Name</text><text class="datatype" x="414" y="379" text-anchor="end">VARCHAR(160)</text>
+  </g>
+
+  <g id="product">
+    <rect class="entity" x="550" y="240" width="420" height="210" stroke="#406A86"/>
+    <rect class="entity-header" x="551" y="241" width="418" height="54" fill="#DCEAF5"/>
+    <text class="entity-title" x="760" y="276" text-anchor="middle">Product</text>
+    <line class="rowline" x1="550" y1="294" x2="970" y2="294"/>
+    <line class="rowline" x1="550" y1="333" x2="970" y2="333"/>
+    <line class="rowline" x1="550" y1="372" x2="970" y2="372"/>
+    <line class="rowline" x1="550" y1="411" x2="970" y2="411"/>
+    <text class="key" x="564" y="320">PK</text><text class="attribute" x="630" y="320">ProductID</text><text class="datatype" x="954" y="320" text-anchor="end">BIGINT</text>
+    <text class="attribute" x="630" y="359">Name</text><text class="datatype" x="954" y="359" text-anchor="end">VARCHAR(180)</text>
+    <text class="attribute" x="630" y="398">ProductType</text><text class="datatype" x="954" y="398" text-anchor="end">VARCHAR(20)</text>
+    <text class="key" x="564" y="437">FK</text><text class="attribute" x="630" y="437">ManufacturerID</text><text class="datatype" x="954" y="437" text-anchor="end">BIGINT NOT NULL</text>
+  </g>
+
+  <g id="pet-food">
+    <rect class="entity" x="1120" y="150" width="380" height="210" stroke="#406A86"/>
+    <rect class="entity-header" x="1121" y="151" width="378" height="54" fill="#E8F1F7"/>
+    <text class="entity-title" x="1310" y="186" text-anchor="middle">PetFood</text>
+    <line class="rowline" x1="1120" y1="204" x2="1500" y2="204"/>
+    <line class="rowline" x1="1120" y1="243" x2="1500" y2="243"/>
+    <line class="rowline" x1="1120" y1="282" x2="1500" y2="282"/>
+    <line class="rowline" x1="1120" y1="321" x2="1500" y2="321"/>
+    <text class="key" x="1134" y="230">PK, FK</text><text class="attribute" x="1202" y="230">ProductID</text><text class="datatype" x="1484" y="230" text-anchor="end">BIGINT</text>
+    <text class="attribute" x="1202" y="269">Weight</text><text class="datatype" x="1484" y="269" text-anchor="end">DECIMAL(10,2)</text>
+    <text class="attribute" x="1202" y="308">Flavor</text><text class="datatype" x="1484" y="308" text-anchor="end">VARCHAR(80)</text>
+    <text class="attribute" x="1202" y="347">TargetHealthCondition</text><text class="datatype" x="1484" y="347" text-anchor="end">VARCHAR(120)</text>
+  </g>
+
+  <g id="pet-toy">
+    <rect class="entity" x="1120" y="430" width="380" height="171" stroke="#406A86"/>
+    <rect class="entity-header" x="1121" y="431" width="378" height="54" fill="#E8F1F7"/>
+    <text class="entity-title" x="1310" y="466" text-anchor="middle">PetToy</text>
+    <line class="rowline" x1="1120" y1="484" x2="1500" y2="484"/>
+    <line class="rowline" x1="1120" y1="523" x2="1500" y2="523"/>
+    <line class="rowline" x1="1120" y1="562" x2="1500" y2="562"/>
+    <text class="key" x="1134" y="510">PK, FK</text><text class="attribute" x="1202" y="510">ProductID</text><text class="datatype" x="1484" y="510" text-anchor="end">BIGINT</text>
+    <text class="attribute" x="1202" y="549">Material</text><text class="datatype" x="1484" y="549" text-anchor="end">VARCHAR(80)</text>
+    <text class="attribute" x="1202" y="588">Durability</text><text class="datatype" x="1484" y="588" text-anchor="end">VARCHAR(60)</text>
+  </g>
+
+  <g id="pet-apparel">
+    <rect class="entity" x="1120" y="710" width="420" height="210" stroke="#406A86"/>
+    <rect class="entity-header" x="1121" y="711" width="418" height="54" fill="#E8F1F7"/>
+    <text class="entity-title" x="1330" y="746" text-anchor="middle">PetApparel</text>
+    <line class="rowline" x1="1120" y1="764" x2="1540" y2="764"/>
+    <line class="rowline" x1="1120" y1="803" x2="1540" y2="803"/>
+    <line class="rowline" x1="1120" y1="842" x2="1540" y2="842"/>
+    <line class="rowline" x1="1120" y1="881" x2="1540" y2="881"/>
+    <text class="key" x="1134" y="790">PK, FK</text><text class="attribute" x="1202" y="790">ProductID</text><text class="datatype" x="1524" y="790" text-anchor="end">BIGINT</text>
+    <text class="attribute" x="1202" y="829">Color</text><text class="datatype" x="1524" y="829" text-anchor="end">VARCHAR(40)</text>
+    <text class="attribute" x="1202" y="868">Size</text><text class="datatype" x="1524" y="868" text-anchor="end">VARCHAR(40)</text>
+    <text class="attribute" x="1202" y="907">SpecificCareInstructions</text><text class="datatype" x="1524" y="907" text-anchor="end">TEXT</text>
+  </g>
+
+  <g id="animal" transform="translate(505 210)">
+    <rect class="entity" x="70" y="940" width="350" height="132" stroke="#4E7C65"/>
+    <rect class="entity-header" x="71" y="941" width="348" height="54" fill="#E3F1EA"/>
+    <text class="entity-title" x="245" y="976" text-anchor="middle">Animal</text>
+    <line class="rowline" x1="70" y1="994" x2="420" y2="994"/>
+    <line class="rowline" x1="70" y1="1033" x2="420" y2="1033"/>
+    <text class="key" x="84" y="1020">PK</text><text class="attribute" x="150" y="1020">AnimalID</text><text class="datatype" x="404" y="1020" text-anchor="end">BIGINT</text>
+    <text class="attribute" x="150" y="1059">AnimalName</text><text class="datatype" x="404" y="1059" text-anchor="end">VARCHAR(80)</text>
+  </g>
+
+  <g id="product-animal">
+    <rect class="entity" x="550" y="940" width="400" height="132" stroke="#4E7C65"/>
+    <rect class="entity-header" x="551" y="941" width="398" height="54" fill="#E3F1EA"/>
+    <text class="entity-title" x="750" y="976" text-anchor="middle">ProductAnimal</text>
+    <line class="rowline" x1="550" y1="994" x2="950" y2="994"/>
+    <line class="rowline" x1="550" y1="1033" x2="950" y2="1033"/>
+    <text class="key" x="564" y="1020">PK, FK</text><text class="attribute" x="632" y="1020">ProductID</text><text class="datatype" x="934" y="1020" text-anchor="end">BIGINT</text>
+    <text class="key" x="564" y="1059">PK, FK</text><text class="attribute" x="632" y="1059">AnimalID</text><text class="datatype" x="934" y="1059" text-anchor="end">BIGINT</text>
+  </g>
+
+  <g id="customer">
+    <rect class="entity" x="1740" y="190" width="350" height="171" stroke="#765A8E"/>
+    <rect class="entity-header" x="1741" y="191" width="348" height="54" fill="#EEE8F6"/>
+    <text class="entity-title" x="1915" y="226" text-anchor="middle">Customer</text>
+    <line class="rowline" x1="1740" y1="244" x2="2090" y2="244"/>
+    <line class="rowline" x1="1740" y1="283" x2="2090" y2="283"/>
+    <line class="rowline" x1="1740" y1="322" x2="2090" y2="322"/>
+    <text class="key" x="1754" y="270">PK</text><text class="attribute" x="1820" y="270">CustomerID</text><text class="datatype" x="2074" y="270" text-anchor="end">BIGINT</text>
+    <text class="attribute" x="1820" y="309">CustomerName</text><text class="datatype" x="2074" y="309" text-anchor="end">VARCHAR(200)</text>
+    <text class="key" x="1754" y="348">UQ</text><text class="attribute" x="1820" y="348">Email</text><text class="datatype" x="2074" y="348" text-anchor="end">VARCHAR(254)</text>
+  </g>
+
+  <g id="customer-transaction">
+    <rect class="entity" x="2180" y="190" width="390" height="171" stroke="#765A8E"/>
+    <rect class="entity-header" x="2181" y="191" width="388" height="54" fill="#EEE8F6"/>
+    <text class="entity-title" x="2375" y="226" text-anchor="middle">CustomerTransaction</text>
+    <line class="rowline" x1="2180" y1="244" x2="2570" y2="244"/>
+    <line class="rowline" x1="2180" y1="283" x2="2570" y2="283"/>
+    <line class="rowline" x1="2180" y1="322" x2="2570" y2="322"/>
+    <text class="key" x="2194" y="270">PK</text><text class="attribute" x="2262" y="270">TransactionID</text><text class="datatype" x="2554" y="270" text-anchor="end">BIGINT</text>
+    <text class="key" x="2194" y="309">FK</text><text class="attribute" x="2262" y="309">CustomerID</text><text class="datatype" x="2554" y="309" text-anchor="end">BIGINT NOT NULL</text>
+    <text class="attribute" x="2262" y="348">TransactionDate</text><text class="datatype" x="2554" y="348" text-anchor="end">TIMESTAMP</text>
+  </g>
+
+  <g id="transaction-item">
+    <rect class="entity" x="2180" y="500" width="390" height="171" stroke="#765A8E"/>
+    <rect class="entity-header" x="2181" y="501" width="388" height="54" fill="#EEE8F6"/>
+    <text class="entity-title" x="2375" y="536" text-anchor="middle">TransactionItem</text>
+    <line class="rowline" x1="2180" y1="554" x2="2570" y2="554"/>
+    <line class="rowline" x1="2180" y1="593" x2="2570" y2="593"/>
+    <line class="rowline" x1="2180" y1="632" x2="2570" y2="632"/>
+    <text class="key" x="2194" y="580">PK, FK</text><text class="attribute" x="2262" y="580">TransactionID</text><text class="datatype" x="2554" y="580" text-anchor="end">BIGINT</text>
+    <text class="key" x="2194" y="619">PK, FK</text><text class="attribute" x="2262" y="619">ProductID</text><text class="datatype" x="2554" y="619" text-anchor="end">BIGINT</text>
+    <text class="attribute" x="2262" y="658">Quantity</text><text class="datatype" x="2554" y="658" text-anchor="end">INTEGER</text>
+  </g>
+
+  <g id="walmart-location" transform="translate(-20 0)">
+    <rect class="entity" x="1700" y="1000" width="350" height="171" stroke="#A77B35"/>
+    <rect class="entity-header" x="1701" y="1001" width="348" height="54" fill="#FFF0D5"/>
+    <text class="entity-title" x="1875" y="1036" text-anchor="middle">WalmartLocation</text>
+    <line class="rowline" x1="1700" y1="1054" x2="2050" y2="1054"/>
+    <line class="rowline" x1="1700" y1="1093" x2="2050" y2="1093"/>
+    <line class="rowline" x1="1700" y1="1132" x2="2050" y2="1132"/>
+    <text class="key" x="1714" y="1080">PK</text><text class="attribute" x="1780" y="1080">LocationID</text><text class="datatype" x="2034" y="1080" text-anchor="end">BIGINT</text>
+    <text class="attribute" x="1780" y="1119">Name</text><text class="datatype" x="2034" y="1119" text-anchor="end">VARCHAR(160)</text>
+    <text class="attribute" x="1780" y="1158">ZipCode</text><text class="datatype" x="2034" y="1158" text-anchor="end">VARCHAR(10)</text>
+  </g>
+
+  <g id="shipment" transform="translate(-30 0)">
+    <rect class="entity" x="2220" y="1000" width="390" height="171" stroke="#A77B35"/>
+    <rect class="entity-header" x="2221" y="1001" width="388" height="54" fill="#FFF0D5"/>
+    <text class="entity-title" x="2415" y="1036" text-anchor="middle">Shipment</text>
+    <line class="rowline" x1="2220" y1="1054" x2="2610" y2="1054"/>
+    <line class="rowline" x1="2220" y1="1093" x2="2610" y2="1093"/>
+    <line class="rowline" x1="2220" y1="1132" x2="2610" y2="1132"/>
+    <text class="key" x="2234" y="1080">PK</text><text class="attribute" x="2302" y="1080">ShipmentID</text><text class="datatype" x="2594" y="1080" text-anchor="end">BIGINT</text>
+    <text class="key" x="2234" y="1119">FK</text><text class="attribute" x="2302" y="1119">OriginLocationID</text><text class="datatype" x="2594" y="1119" text-anchor="end">BIGINT NOT NULL</text>
+    <text class="key" x="2234" y="1158">FK</text><text class="attribute" x="2302" y="1158">DestinationLocationID</text><text class="datatype" x="2594" y="1158" text-anchor="end">BIGINT NOT NULL</text>
+  </g>
+
+  <g id="shipment-item" transform="translate(-30 0)">
+    <rect class="entity" x="2220" y="1320" width="390" height="171" stroke="#A77B35"/>
+    <rect class="entity-header" x="2221" y="1321" width="388" height="54" fill="#FFF0D5"/>
+    <text class="entity-title" x="2415" y="1356" text-anchor="middle">ShipmentItem</text>
+    <line class="rowline" x1="2220" y1="1374" x2="2610" y2="1374"/>
+    <line class="rowline" x1="2220" y1="1413" x2="2610" y2="1413"/>
+    <line class="rowline" x1="2220" y1="1452" x2="2610" y2="1452"/>
+    <text class="key" x="2234" y="1400">PK, FK</text><text class="attribute" x="2302" y="1400">ShipmentID</text><text class="datatype" x="2594" y="1400" text-anchor="end">BIGINT</text>
+    <text class="key" x="2234" y="1439">PK, FK</text><text class="attribute" x="2302" y="1439">ProductID</text><text class="datatype" x="2594" y="1439" text-anchor="end">BIGINT</text>
+    <text class="attribute" x="2302" y="1478">Quantity</text><text class="datatype" x="2594" y="1478" text-anchor="end">INTEGER</text>
+  </g>
+
+  <rect class="note-box" x="40" y="1602" width="2550" height="62" rx="7"/>
+  <text class="note-text" x="60" y="1627"><tspan font-weight="700">Subtype rule:</tspan> ProductType is one of FOOD, TOY, APPAREL and selects exactly one mutually exclusive subtype.</text>
+  <text class="note-text" x="60" y="1651">Cross-table exact-one enforcement needs a deferred constraint, trigger, or commit-time validation.</text>
+  <rect class="note-box" x="40" y="1673" width="1775" height="64" rx="7"/>
+  <text class="note-text" x="60" y="1698"><tspan font-weight="700">Animal minimum:</tspan> each Product needs at least one ProductAnimal row.</text>
+  <text class="note-text" x="60" y="1722">A foreign key cannot enforce this minimum; use deferred validation or a trigger.</text>
+  <rect class="legend-box" x="1835" y="1673" width="755" height="64" rx="7"/>
+  <text class="legend-text" x="1855" y="1698"><tspan font-weight="700">Crow's-foot ends:</tspan> || 1   o| 0..1   o&lt; 0..*   |&lt; 1..*</text>
+  <text class="legend-text" x="1855" y="1722">PK primary key | FK foreign key | UQ unique | Quantity &gt; 0</text>
+</svg>
