@@ -1,0 +1,130 @@
+@startuml
+title Runtime-Reconfigurable Data Processing Pipeline
+
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 34
+skinparam ranksep 42
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam class {
+  BackgroundColor #F5F8FC
+  BorderColor #315A7D
+  FontColor #183247
+}
+skinparam interface {
+  BackgroundColor #E7F2FA
+  BorderColor #2878A5
+  FontColor #183247
+}
+skinparam enum {
+  BackgroundColor #F2ECFA
+  BorderColor #7656A5
+  FontColor #30214A
+}
+skinparam note {
+  BackgroundColor #FFF8DF
+  BorderColor #C9A83C
+  FontColor #3B3218
+}
+
+package "Pipeline" {
+  class DataProcessor {
+    - mode: ProcessingMode
+    - database: DatabaseAdapter
+    + configure(mode: ModeIdentifier, database: DatabaseIdentifier): void
+    + process(data: DataPoint): void
+  }
+
+  interface ProcessingMode {
+    + process(data: DataPoint, database: DatabaseAdapter): void
+  }
+
+  class DumpMode <<strategy>>
+
+  class PassthroughMode <<strategy>>
+
+  class ValidateMode <<strategy>>
+}
+
+package "Database Abstraction" {
+  interface DatabaseAdapter {
+    + connect(): void
+    + insert(data: DataPoint): void
+    + validate(data: DataPoint): boolean
+  }
+
+  class PostgresAdapter <<adapter>>
+
+  class RedisAdapter <<adapter>>
+
+  class ElasticAdapter <<adapter>>
+}
+
+package "Existing Domain Types" {
+  class DataPoint <<external>>
+
+  enum ModeIdentifier <<external>> {
+    DUMP
+    PASSTHROUGH
+    VALIDATE
+  }
+
+  enum DatabaseIdentifier <<external>> {
+    POSTGRES
+    REDIS
+    ELASTIC
+  }
+}
+
+DataProcessor "1" --> "1" ProcessingMode : active strategy
+DataProcessor "1" --> "1" DatabaseAdapter : active adapter
+
+DumpMode ..|> ProcessingMode
+PassthroughMode ..|> ProcessingMode
+ValidateMode ..|> ProcessingMode
+
+PostgresAdapter ..|> DatabaseAdapter
+RedisAdapter ..|> DatabaseAdapter
+ElasticAdapter ..|> DatabaseAdapter
+
+DataProcessor ..> ModeIdentifier : configure input
+DataProcessor ..> DatabaseIdentifier : configure input
+ProcessingMode ..> DataPoint : processes
+ProcessingMode ..> DatabaseAdapter : strategy contract
+DatabaseAdapter ..> DataPoint : validates / inserts
+
+note top of DataProcessor
+  configure() replaces both active references at runtime.
+  Identifiers select the corresponding implementations.
+end note
+
+note bottom of ProcessingMode
+  Add modes by implementing this interface; DataProcessor
+  and existing modes remain unchanged.
+end note
+
+note bottom of DumpMode
+  Discards incoming data.
+  Does not call insert().
+end note
+
+note bottom of PassthroughMode
+  Inserts incoming data through the selected adapter.
+end note
+
+note bottom of ValidateMode
+  Validates first; inserts only if valid.
+end note
+
+note bottom of DatabaseAdapter
+  Add providers by implementing this interface;
+  existing processing modes remain unchanged.
+end note
+
+@enduml
